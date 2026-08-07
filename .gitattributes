@@ -1,0 +1,2 @@
+# 脚本类强制 LF，避免 Windows CRLF 破坏 shell 执行
+*.sh text eol=lf

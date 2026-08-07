@@ -1,0 +1,30 @@
+# 密钥与敏感文件——一律禁止入库
+.env
+*.env
+*.pem
+*.key
+*.crt
+.htpasswd
+*_rsa
+*_ed25519
+id_*
+credentials
+secrets*
+*.kubeconfig
+
+# 本地临时
+*.bak
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# 编辑器 / agent 本地状态（含工作记忆，勿公开）
+.codebuddy/
+
+# 构建产物（若后续放脚本 / 前端）
+node_modules/
+dist/
+__pycache__/
+.venv/
+venv/
