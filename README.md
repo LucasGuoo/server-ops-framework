@@ -54,8 +54,13 @@ server-ops/
 ├── changes/               # 变更留痕
 ├── skills/                # agent 护栏 skill
 │   └── server-ops-guard/SKILL.md
+├── ops/
+│   ├── README.md           # 结构化事实的格式和使用说明
+│   ├── projects.json      # 项目机器事实的校验源
+│   └── network.json       # 网络机器事实的校验源
 └── scripts/
-    └── verify-ops.sh      # T2 验证命令汇总（在被运维的服务器上跑）
+    ├── verify-ops.sh      # T2 验证命令汇总（在被运维的服务器上跑）
+    └── validate-ops.py    # 仓库内容校验（本地 / CI 跑）
 ```
 
 ## 运维规矩（精简版）
@@ -66,6 +71,13 @@ server-ops/
 4. **部署完必 reboot 验证**，确认自恢复再收工
 5. **事故 24h 内补 `incidents/`；任何动过服务器的操作留 `changes/`**
 6. **动服务器 → 同步 T2 文档并刷新 `last-verified`**（防漂移核心）
+
+## 自动校验
+
+`python3 scripts/validate-ops.py` 检查结构化事实、重复端口、日期格式、Markdown 链接和疑似凭据；
+GitHub Actions 会在 push / pull request 时自动执行。它只检查仓库内容，不代替在目标服务器上运行 `scripts/verify-ops.sh`。
+
+`ops/projects.json` 与 `ops/network.json` 是项目和网络机器事实的机器校验源；Markdown 文档用于解释背景、步骤、决策和恢复方式。
 
 ## AI 操作护栏（粘贴给任何 AI 再派任务）
 
