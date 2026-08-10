@@ -85,7 +85,9 @@ def validate_network(data, errors):
 
 def scan_markdown(strict, errors, warnings):
     for path in ROOT.rglob("*.md"):
-        if ".git" in path.parts or path.name in {"_TEMPLATE.md", "template.md"}:
+        if ".git" in path.parts or ".codebuddy" in path.parts:
+            continue
+        if path.name in {"_TEMPLATE.md", "template.md"}:
             continue
         text = path.read_text(encoding="utf-8")
         if SECRET_RE.search(text):
