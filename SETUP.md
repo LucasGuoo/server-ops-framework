@@ -5,15 +5,11 @@
 
 ## 1. 建仓
 
-```bash
-git clone <本模板仓库> server-ops-<机器标识>
-cd server-ops-<机器标识>
-rm -rf .git && git init
-```
+下载公开模板的 ZIP，解压到新目录。确认目录中没有已有的 Git 历史，再在该目录运行 `git init`。需要同步时，只关联自己的私有远程仓库，提交前用 `git remote -v` 检查目标。
 
 ## 2. 填资产卡（必做，第一件事）
 
-编辑 `ASSET.md`，把所有 `<...>` 占位符换成真实值，并把 `last-verified` 填成当天日期。
+编辑 `ASSET.md`，把所有 `<...>` 占位符换成真实值，并把 `last-verified` 填成实际完成核验的日期。
 真实值来源：云厂商控制台 + 在服务器上跑 `bash scripts/verify-ops.sh`。
 
 > 注意：`ASSET.md` 会包含 IP、实例 ID 等信息。若仓库要公开，请先确认这些信息的敏感度。

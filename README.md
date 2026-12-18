@@ -1,7 +1,18 @@
-# server-ops — 单服务器运维档案脚手架
+**中文** · [English](README.en.md)
 
-> **模板仓库**。克隆后按 `SETUP.md` 完成初始化，即可得到一份「一个仓库 = 一台服务器」的运维档案。
-> 核心模式：**文档即镜像**——服务器是真相，文档是它的可验证镜像（带 `last-verified` + 验证命令）。
+# Server Ops Framework
+
+几个月后再接手一台服务器，哪些服务还在运行？哪个端口对外开放？上次备份放在哪里？
+
+用一个 Git 仓库记录一台 Linux 服务器。把配置、核验命令和上次确认的日期放在一起，方便自己或接手的人重新检查。
+
+## 先在本地试用
+
+1. 下载本仓库的 ZIP 并解压。在根目录运行 `python3 scripts/validate-ops.py`（Windows 可用 `py -X utf8 scripts/validate-ops.py`）。空白模板会提示尚未填写的占位符。
+2. 选一个服务，对照[项目模板](projects/_TEMPLATE.md)、[网络清单](ops/network.json)和[恢复手册](runbooks/_TEMPLATE.md)，看看能否从服务名找到端口和恢复步骤。
+3. 正式使用时，按[初始化清单](SETUP.md)创建独立的私有副本。真实资产信息留在私有仓库，密钥只记录获取方式。
+
+本地检查只验证档案内容。要核对实际状态，请先读 [AGENTS.md](AGENTS.md) 和[运维约束](docs/constitution.md)，经授权后在目标机器上运行[核验脚本](scripts/verify-ops.sh)。只为已核实的内容更新 `last-verified`。
 
 ## 这个仓库是什么
 
