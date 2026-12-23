@@ -16,6 +16,23 @@ On Windows, use `py -X utf8 scripts/validate-ops.py`. The blank template contain
 
 Pick one service. Follow its [project record](projects/_TEMPLATE.md) to the [network inventory](ops/network.json) and [recovery procedure](runbooks/_TEMPLATE.md). Can another person tell how to restore it?
 
+## Try a duplicate entry
+
+In a fresh copy of the blank template, put this example in [ops/projects.json](ops/projects.json). The fictional daily report service is still in planning, so its verification date is empty.
+
+```json
+{
+  "version": 1,
+  "projects": [
+    {"id": "digest", "status": "planned", "last_verified": null}
+  ]
+}
+```
+
+Run the check above. The last line should read `ops validation passed`. Add a second copy of the same object to the array and run it again. The validator reports `duplicate digest`. To find out whether the report actually ran today, check the scheduler logs.
+
+[More field examples](ops/README.md) · [Project inventory](projects/README.md)
+
 ## Set up a private copy
 
 Use a fresh directory and a private remote for each server. Follow the [setup checklist](SETUP.md). Keep credentials out of Git and document how to obtain them. Review the [agent instructions](AGENTS.md), [operating rules](docs/constitution.md) and [document lifecycle](docs/doc-lifecycle.md) before working on a live system.

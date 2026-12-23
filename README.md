@@ -14,6 +14,23 @@
 
 本地检查只验证档案内容。要核对实际状态，请先读 [AGENTS.md](AGENTS.md) 和[运维约束](docs/constitution.md)，经授权后在目标机器上运行[核验脚本](scripts/verify-ops.sh)。只为已核实的内容更新 `last-verified`。
 
+## 用一条记录试试校验
+
+在刚解压的空白副本里，把下面的内容放进 [ops/projects.json](ops/projects.json)。虚构的日报服务 `digest` 还在计划中，所以核验时间留空。
+
+```json
+{
+  "version": 1,
+  "projects": [
+    {"id": "digest", "status": "planned", "last_verified": null}
+  ]
+}
+```
+
+运行上面的检查，最后一行应为 `ops validation passed`。在数组里再加一条相同记录，重新检查会看到 `duplicate digest`。这一步能发现重复登记。要判断日报今天有没有跑，还得去看实际的调度记录。
+
+[其他字段示例](ops/README.md) · [项目清单](projects/README.md)
+
 ## 这个仓库是什么
 
 围绕**单台服务器**的全生命周期运维档案，覆盖 8 个域：
