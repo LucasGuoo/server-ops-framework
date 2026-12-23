@@ -1,4 +1,4 @@
-**中文** · [English](README.en.md)
+**中文** · [English](README.en.md) · [MIT 许可证](LICENSE)
 
 # Server Ops Framework
 

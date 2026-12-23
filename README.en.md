@@ -1,4 +1,4 @@
-[中文](README.md) · **English**
+[中文](README.md) · **English** · [MIT License](LICENSE)
 
 # Server Ops Framework
 
